@@ -79,7 +79,7 @@ function parse(db, table_name) {
 function download(file_name) {
     return new Promise(async (resolve) => {
         const file = fs.createWriteStream(file_name);
-        const url = `https://raw.githubusercontent.com/Expugn/priconne-database/master/${file_name}`;
+        const url = `https://media.githubusercontent.com/media/Expugn/priconne-database/master/${file_name}`;
 
         https.get(url, (res) => {
             const stream = res.pipe(file);
