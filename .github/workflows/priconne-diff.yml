@@ -16,7 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Setup Node.js [16.x]
         uses: actions/setup-node@v3
@@ -39,9 +41,9 @@ jobs:
         run: node ./.github/workflows/check-version.cjs
 
       # assuming there are new changes
-      #- name: Read master_cn.db
-      #  if: ${{ steps.update.outputs.success == 'true' }}
-      #  run: node ./.github/workflows/sql-to-diff.cjs master_cn.db CN/
+      - name: Read master_cn.db
+        if: ${{ steps.update.outputs.success == 'true' }}
+        run: node ./.github/workflows/sql-to-diff.cjs master_cn.db CN/
 
       - name: Read master_en.db
         if: ${{ steps.update.outputs.success == 'true' }}
